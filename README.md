@@ -148,7 +148,8 @@ Execute na ordem, conforme o que ainda faltava:
 - Usuário logado altera a própria senha via RPC `alterar_senha` (exige senha atual, rate limit e rotação de sessão)
 - A senha é validada **no servidor** (RPC `fazer_login`); o CPF não é enviado ao browser no login
 - Sessão com token opaco (`sessoes`), validada em todas as mutações
-- RLS sem acesso direto a `usuarios` / `reservas`; painel admin só via RPCs com perfil admin
+- RLS sem acesso direto a `usuarios` / `reservas` / `reserva_participantes`; painel admin só via RPCs com perfil admin
+- Se o Security Advisor apontar tabela `public` sem RLS, execute `supabase/migrations/009_rls_tabelas_expostas.sql`
 - Rate limit básico de tentativas de login por código
 
 ## Cadastro de Usuários
