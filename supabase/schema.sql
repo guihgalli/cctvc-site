@@ -135,6 +135,11 @@ ALTER TABLE fotos_quadras    ENABLE ROW LEVEL SECURITY;
 ALTER TABLE horarios_quadra  ENABLE ROW LEVEL SECURITY;
 ALTER TABLE reservas         ENABLE ROW LEVEL SECURITY;
 
+-- Tabelas posteriores (participantes, liberações, sessões, extrato, promoções)
+-- também precisam de RLS. Em banco já existente, aplique:
+--   supabase/migrations/009_rls_tabelas_expostas.sql
+-- Sem policy nessas tabelas internas: acesso só via RPC com sessão.
+
 -- -----------------------------------------------------------------------------
 -- Storage: bucket público de leitura; upload controlado na migration 003
 -- -----------------------------------------------------------------------------

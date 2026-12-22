@@ -95,10 +95,13 @@ SET search_path = public, extensions
   - `004_alterar_senha.sql` — coluna `senha_hash`, login com hash, RPC `alterar_senha`
   - `005_prazo_fim_semana.sql` — prazo sábado/domingo até sexta 17h
   - `006_extrato_diario_email.sql` — extrato diário por e-mail (destinatários + log)
+  - `007_enable_cron_pg_net.sql` — extensões pg_cron e pg_net
+  - `008_promocoes_mensagem_locacao.sql` — promoções e mensagem de locação
+  - `009_rls_tabelas_expostas.sql` — RLS e REVOKE em tabelas internas expostas (participantes, liberações)
 
 Tabelas principais:
 
-- `usuarios` (inclui `senha_hash` após a 004), `quadras`, `fotos_quadras`, `horarios_quadra`, `reservas`, `sessoes`
+- `usuarios` (inclui `senha_hash` após a 004), `quadras`, `fotos_quadras`, `horarios_quadra`, `reservas`, `sessoes`, `reserva_participantes`, `liberacoes_quadra_locacao`
 
 API thin wrappers: `src/services/api.ts`.
 
